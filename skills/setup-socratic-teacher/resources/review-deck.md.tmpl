@@ -1,0 +1,44 @@
+# Spaced-Repetition Mechanism Deck
+
+Active cold-retrieval cards for **{{TOPIC_TITLE}}** — focused on **first-principles mechanics, decisions, calculations, and personal `[Snag]` mistakes**, never passive trivia definitions.
+
+Reference explanations live in `topics/*.md`. This deck tests **transfer under mutated scenarios**.
+
+---
+
+## Schedule (Leitner-5 + Anti-Burnout Guardrails)
+
+| Box | Interval | Meaning |
+| :-: | :--- | :--- |
+| **1** | **{{BOX_1_INTERVAL}}** | Newly tripped up (`[Snag]`) or missed on review |
+| **2** | **{{BOX_2_INTERVAL}}** | Solved cold once cleanly |
+| **3** | **{{BOX_3_INTERVAL}}** | Retained across multiple days |
+| **4** | **{{BOX_4_INTERVAL}}** | Solid multi-week retention |
+| **5** | **{{BOX_5_INTERVAL}}** | Long-term check (graduated after 2 clean passes) |
+
+### Review Rules (For the Agent)
+1. **Local-date check:** Always compare `Next Due <= user's current local date` (never UTC).
+2. **Session warm-up cap:** At the start of any tutoring session on a new day (when cards are due), quiz **at most 2–3 due cards** — prioritizing **Box 1 `[Snag]`** cards first, then highest relative lateness (`days_overdue / box_interval`) — before advancing to new material.
+3. **Standalone review:** On *"run my due cards"* / *"quiz me"*, run up to 8–10 due cards.
+4. **Atomic cards only:** Strictly **1 core mechanism per card** (never bundle 2–3 unrelated snags into one row). Max 3–6 high-signal cards per subskill.
+5. **Mutation rule (anti-memorization):** Never repeat the same prompt, numbers, or direction verbatim. Always apply the card's `Mutation Axis` so the learner re-derives the invariant mechanism.
+6. **Grading & Deck ↔ Mastery sync:**
+   - **Clean (cold & right):** `Box + 1`, update `Last Reviewed` & `Next Due`, reset `Box-1 Misses = 0`.
+   - **Shaky (needed nudge / self-corrected):** Keep same Box (or `-1` from Box 4–5), refresh `Next Due`.
+   - **Missed (conceptual / sign / logic slip):** Drop to **Box 1**, increment `Box-1 Misses`, log a 1-line note in `Watch Out For`, **and flag/lower the linked subskill in `_meta/mastery.md`** until re-earned cold.
+7. **Leech detection (`Box-1 Misses >= 3`):** Stop drilling the same card mechanically. Re-teach the root mental model from a new angle or split the card into two smaller mechanisms.
+
+---
+
+## Active Deck
+
+*(Seeded automatically from real `[Snag]` moments and core mechanisms as modules progress.)*
+
+| ID | Tag | Subskill | Atomic Mechanism / Scenario Prompt | Watch Out For (Personal Snag) | Mutation Axis | Box | Box-1 Misses | Last Reviewed | Next Due |
+| :--- | :---: | :---: | :--- | :--- | :--- | :-: | :-: | :--- | :--- |
+| *(None yet)* | | | | | | | | | |
+
+---
+
+## Retired / Graduated Count
+- **Graduated (passed Box 5 twice cleanly):** 0

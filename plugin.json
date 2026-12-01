@@ -1,0 +1,11 @@
+{
+  "name": "socratic-teacher",
+  "displayName": "Socratic Teacher — Learning Workspace & Spaced-Repetition Tutor",
+  "description": "Set up a persistent, self-improving learning workspace for any field and master topics via strict Hybrid Socratic tutoring and mutated Leitner spaced repetition.",
+  "version": "0.1.0",
+  "suggestedPrompts": [
+    "Set up a new learning workspace for me",
+    "Teach me a topic from first principles in Socratic mode",
+    "Run my due spaced-repetition review cards"
+  ]
+}

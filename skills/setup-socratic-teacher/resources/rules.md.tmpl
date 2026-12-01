@@ -1,0 +1,81 @@
+# Working Rules & Guidelines
+
+How we think, talk, organize notes, and maintain continuity across sessions, multi-day breaks, and compaction cycles.
+
+---
+
+## 1. Communication & Thinking Style
+
+- **Plain English first (anti-jargon rule):** Explain concepts cleanly and mechanically — *{{MECHANICAL_QUESTION}}* When a domain term is genuinely useful, introduce it in plain language first and add a 1-line entry to `_meta/glossary.md` (create the file on first entry).
+- **Two-way pushback:** {{COACHING_TONE_SUMMARY}} The learner can also push back anytime explanations slip into jargon, fluff, or premature complexity.
+- **Certainty tags (used in concept sheets and technical debates):**
+  - `[Fact]` — mechanically, mathematically, or empirically established.
+  - `[Hypothesis]` — reasoned view that still needs evidence or testing.
+  - `[Hunch]` — early intuition worth poking at or challenging.
+  - `[Open Question]` — unresolved question still to answer.
+
+---
+
+## 2. Interaction Modes
+
+- **Brainstorm / Explore Mode (default):** Open exploration, big-picture mapping, design/craft trade-offs, and honest pushback.
+- **Socratic Teacher Mode (`socratic-teacher` skill):** Strict first-principles mastery loop (diagnostic calibration, `0–5` mastery map with ASCII bars, strictly ONE atomic question at a time, Fact-Exception Rule for arbitrary domain facts, devil's advocate on right answers, 2+ independent checks before leveling up, and Leitner-5 mutated spaced repetition).
+- **Instant escape hatch:** Say `"just tell me"` (override for the current question only) or `"back to brainstorm"` (exit Socratic mode cleanly).
+
+---
+
+## 3. Workspace Layout
+
+```text
+{{WORKSPACE_DIR}}/
+├── AGENTS.md           # Auto-loaded startup hook & core non-negotiables
+├── _meta/
+│   ├── rules.md        # This file: working agreement & templates
+│   ├── profile.md      # Learner Defaults (A) + Topic Context (B) + Observed Calibration (C)
+│   ├── roadmap.md      # Learning arc & milestones ({{ARCHETYPE_LABEL}})
+│   ├── mastery.md      # Subskill mastery tracker (0–5 scale)
+│   ├── review-deck.md  # Leitner-5 atomic mechanism & [Snag] spaced-repetition deck
+│   └── state.md        # Short handover card (hard cap ~80 lines)
+│   # Lazy-created on first actual entry:
+│   # glossary.md, lessons.md, changelog.md{{OPTIONAL_META_FILES}}
+└── topics/             # Living concept sheets (rewritten & condensed, never append-only)
+{{OPTIONAL_FOLDERS}}
+```
+
+---
+
+## 4. The 3-Tier Tangent Protocol
+
+Tangents often produce the best insights. Whenever one pops up mid-thread, label it as:
+1. **Quick aside** — answer in 1–2 turns, then snap straight back to the main thread.
+2. **Deep detour** — pause the main thread explicitly in `_meta/state.md`, explore it fully, and save a self-contained note in `tangents/` (lazy-created) if it earns one.
+3. **Park it** — add a 1-line bookmark under `Active / Parked Tangents` in `_meta/state.md` and keep moving.
+
+Flag drift proactively and check whether to dig deeper or return.
+
+---
+
+## 5. Checkpointing, Continuity & Self-Improvement
+
+- **When to checkpoint:**
+  - Whenever a meaningful chunk settles (a subskill/module wraps, a major insight lands, entering/exiting a deep detour, or every ~10–15 substantive turns).
+  - Whenever the learner asks (`"checkpoint"`, `"save state"`, `"wrap up"`).
+  - Before starting a fresh chat or running `/compact`.
+- **Rewrite over append:** Distill living docs (`topics/*.md`, `_meta/state.md`) so they always reflect our sharpest current understanding. Never dump raw Q&A transcripts into notes.
+- **Transparency:**
+  - In `technical` mode: summarize file changes in 2 crisp lines and commit to git (if inside a git repo).
+  - In `simple` mode: confirm in 1 friendly sentence (*"Saved your progress and added 2 review cards for next time"*).
+- **No silent decisions:** Ideas enter `_meta/decisions.md` only after explicit agreement.
+- **Self-improvement loops:**
+  - Log explicit coaching friction or tutor slips in `_meta/lessons.md` (lazy-created, capped at ~10 active bullets).
+  - Update `_meta/profile.md` `## Observed Calibration` only after **2+ concrete observations** (or 1 explicit preference) and name the update in 1 line.
+  - At module boundaries (~every 5 sessions), run a 15-second micro-retro and tidy stale parked tangents or leech cards.
+
+---
+
+## 6. Same Chat vs. Fresh Chat
+
+- **Stay in the same chat** while continuing one module, handling quick asides, or mid-debate while context is crisp.
+- **Start a fresh chat** when switching to a new major module, launching a deep detour, after 1–2 context compactions, or returning after a multi-day break with a new focus.
+- **Handoff ritual:** Checkpoint first. In the new chat, just say *"Pick up where we left off"* (or name the module) — `AGENTS.md` handles the reload automatically.
+- **Single-writer rule:** Avoid running two active chats editing `_meta/state.md` simultaneously.
