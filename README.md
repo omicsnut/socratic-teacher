@@ -11,9 +11,9 @@ extended with everything needed for **multi-month retention and continuity**:
 
 - **Strict Socratic Core (100% of upstream Jane Street rigor):** Confirm-intent
   guard, pure 3–5 question diagnostic, visual Unicode ASCII `0–5` mastery bars,
-  strictly **one atomic question per turn**, zero flattery, devil's advocate on
-  *right* answers, **2+ independent checks** (including cold recall) before
-  leveling up, and a final mixed assessment with a real pass/fail gate.
+  strictly **one atomic question per turn**, zero flattery, explicit devil's
+  advocate on *right* answers, **2+ independent cold checks** before earning
+  `4/5`, and a final mixed assessment with a real pass/fail gate.
 - **Generalized Fact-Exception Rule:** Never play 20 questions to guess
   arbitrary laws, syntax, dates, drug names, or conventions — states the exact
   fact cleanly in 2–3 plain sentences, then immediately tests reasoning on top
@@ -24,19 +24,68 @@ extended with everything needed for **multi-month retention and continuity**:
   detects stubborn "leech" cards, and **always mutates** numbers, polarity,
   constraints, or scenarios (6 universal transfer operators — works far beyond
   math).
-- **Goldilocks, Per-Topic Progressive Profiling:** Only **3 upfront questions**
-  (~60 seconds), split cleanly into portable *Learner Defaults* vs. per-topic
-  *Topic Context & Scoped Constraints* (because your profile when learning
-  trading is completely different from your profile when learning music theory).
+- **Goldilocks, Per-Topic Progressive Profiling:** Adaptive **3–5 crisp,
+  single-purpose questions** (smart-skipping anything you already shared),
+  split cleanly into portable *Learner Defaults* vs. per-topic *Topic Context &
+  Scoped Constraints* (because your profile when learning trading is completely
+  different from your profile when learning music theory).
 - **Self-Improving Over Time:** Evidence-backed calibration (`2-Signal Rule` +
   `Consent-by-Visibility`) records which analogies click and which error classes
   recur; `_meta/lessons.md` tunes tutor behavior immediately on friction;
   module-boundary 15-second micro-retros keep the process sharp without survey
   fatigue.
 - **Zero Context Pollution in Unrelated Coding Projects:** Ships **2 skills and
-  0 global rules**. You can wire it *only* into specific learning folders via
+  0 global rules**. Wire it *only* into your learning folders via
   `.agents/skills.json` (literally 0 tokens elsewhere) or install it as a
   toggleable Antigravity plugin.
+
+---
+
+## Quickstart (Full Persistent System)
+
+### Option 1: Easiest Way for Friends & Family *(Zero Terminal Commands!)*
+
+1. Download a desktop AI agent app that supports `SKILL.md` workspaces — such
+   as **Antigravity**, **Claude Code**, **OpenAI Codex**, or **Cursor** — and
+   open a fresh empty folder for the topic you want to learn (e.g.,
+   `learn-music-theory`).
+2. Paste this **one sentence** into the chat *(replace `<GITHUB_USER>` with the
+   repo owner)*:
+
+> *"Fetch the exact files from `https://github.com/<GITHUB_USER>/socratic-teacher` (`git clone` if git is installed, or download and extract `https://github.com/<GITHUB_USER>/socratic-teacher/archive/refs/heads/main.zip` if git is not installed — do NOT rely on web search summaries), link its `skills/` directory into this folder (e.g., via `.agents/skills.json`), and run `setup-socratic-teacher` to set up my learning workspace."*
+
+The agent handles downloading and wiring the skills behind the scenes, keeps
+non-technical workspaces free of git/file jargon (`simple` mode), and jumps
+straight into your tailored onboarding.
+
+### Option 2: Power-User Zero-Global Shortcut *(Antigravity)*
+
+Clone this repo once anywhere on your machine (never installed globally so
+unrelated coding projects load **0 extra tokens**), then link any brand-new
+learning folder in one command:
+
+```bash
+git clone https://github.com/<GITHUB_USER>/socratic-teacher.git ~/workspace/socratic-teacher
+~/workspace/socratic-teacher/portable/init-workspace.sh ~/workspace/learn-my-topic
+```
+
+Open `~/workspace/learn-my-topic` in Antigravity and say:
+> *"Set up a new learning workspace for me"*
+
+*(Pass `--claude` to also add a 1-line `CLAUDE.md` pointer for Claude Code.)*
+
+### Option 3: Native Global Plugin / Global Skills Install
+
+- **Antigravity Plugin** *(loads ~100 tokens of progressive-disclosure
+  descriptions, 0 global rules, toggleable live in Customizations)*:
+  ```bash
+  ln -s /path/to/socratic-teacher ~/.gemini/config/plugins/socratic-teacher
+  ```
+- **Claude Code / OpenAI Codex CLI:**
+  ```bash
+  ln -s /path/to/socratic-teacher/skills/setup-socratic-teacher ~/.claude/skills/setup-socratic-teacher
+  ln -s /path/to/socratic-teacher/skills/socratic-teacher ~/.claude/skills/socratic-teacher
+  ```
 
 ---
 
@@ -44,10 +93,10 @@ extended with everything needed for **multi-month retention and continuity**:
 
 ```text
 socratic-teacher/
-├── plugin.json                              # Native Antigravity plugin manifest
+├── plugin.json                              # Native Antigravity plugin manifest (0 global rules)
 ├── LICENSE.md                               # MIT (preserving Jane Street attribution)
 ├── skills/
-│   ├── setup-socratic-teacher/              # 3-Q intake + archetype inference + workspace scaffolder
+│   ├── setup-socratic-teacher/              # Adaptive intake + archetype inference + scaffolder
 │   │   ├── SKILL.md
 │   │   ├── references/                      # Archetypes & domain mechanical/Fact-Exception adapters
 │   │   └── resources/                       # Lean workspace templates (AGENTS.md, _meta/*, topics)
@@ -55,62 +104,8 @@ socratic-teacher/
 │       ├── SKILL.md
 │       └── references/                      # 6 universal non-math Transfer Mutation Operators
 └── portable/
-    ├── init-workspace.sh                    # 1-command zero-global workspace linker for Antigravity
-    └── QUICKSTART-CHATGPT-CLAUDE.md         # Copy-paste system prompt for ChatGPT / Claude.ai web
+    └── init-workspace.sh                    # 1-command zero-global workspace linker
 ```
-
----
-
-## Quickstart
-
-### Option 1: Antigravity — Zero Global Footprint *(Recommended if you also have coding repos)*
-
-Keep this repo anywhere on your machine (never installed globally) and link
-only your learning workspaces to it so unrelated coding projects load **0 extra
-tokens** while your learning repos always stay live-updated:
-
-```bash
-./portable/init-workspace.sh ~/workspace/learn-my-topic
-```
-
-Then open `~/workspace/learn-my-topic` in Antigravity and say:
-> *"Set up a new learning workspace for me"*
-
-*(Alternatively, manually create `.agents/skills.json` in any learning folder
-pointing to `<path-to-socratic-teacher>/skills`.)*
-
-### Option 2: Antigravity — Native Plugin Install *(Available in any empty folder)*
-
-Symlink or clone this repo into `~/.gemini/config/plugins/socratic-teacher/`:
-
-```bash
-ln -s /path/to/socratic-teacher ~/.gemini/config/plugins/socratic-teacher
-```
-
-Because this plugin contains **no global `rules/`**, progressive disclosure
-loads only the 2 short skill descriptions (~100 tokens) unless explicitly
-triggered — and you can toggle it off/on live anytime in Antigravity's
-Customizations UI.
-
-### Option 3: Claude Code, OpenAI Codex CLI, or Cursor
-
-Both skills follow the open `SKILL.md` standard. Symlink `skills/*` into your
-agent's skills folder (e.g., `~/.claude/skills/` or `<project>/.agents/skills/`):
-
-```bash
-ln -s /path/to/socratic-teacher/skills/setup-socratic-teacher ~/.claude/skills/setup-socratic-teacher
-ln -s /path/to/socratic-teacher/skills/socratic-teacher ~/.claude/skills/socratic-teacher
-```
-
-For Claude Code workspaces, add a 1-line `CLAUDE.md` (or pass `--claude` to
-`portable/init-workspace.sh`) so Claude Code reads the workspace's `AGENTS.md`.
-
-### Option 4: Friends & Family on Web ChatGPT / Claude.ai *(Zero Setup)*
-
-Open [`portable/QUICKSTART-CHATGPT-CLAUDE.md`](./portable/QUICKSTART-CHATGPT-CLAUDE.md),
-copy the prompt block into a **ChatGPT Project** or **Claude Project**, and
-start chatting. Use `"save state"` at the end of a session and `"resume from:"`
-next time.
 
 ---
 
@@ -118,7 +113,7 @@ next time.
 
 | Command | What It Does |
 | :--- | :--- |
-| `"Set up a new learning workspace for me"` | Runs the 3-question Seed Intake and scaffolds a tailored workspace |
+| `"Set up a new learning workspace for me"` | Runs the adaptive intake and scaffolds a tailored workspace |
 | `"Teach me <topic> in Socratic mode"` | Starts pure diagnostic → ASCII skill map → strict Socratic loop |
 | `"Run my due cards"` / `"Quiz me"` | Runs mutated spaced-repetition review cards from `_meta/review-deck.md` |
 | `"Show progress"` | Renders the Unicode ASCII skill map & due review count |

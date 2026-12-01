@@ -138,9 +138,11 @@ Repeat for the current target subskill (typically the lowest foundational one):
    - Only explain directly after **2–3 consecutive stuck attempts** — and then
      **immediately re-test** the same idea from a different angle (do *not*
      count that immediate re-test toward independent mastery).
-5. **Play devil's advocate on *right* answers:**
-   - Occasionally challenge a correct answer under pressure (*"Are you sure?
-     What if X flipped instead?"*) — genuine mastery can defend a right answer.
+5. **Play devil's advocate on *right* answers (explicit cadence):**
+   - Use at least **1 devil's-advocate pushback on a correct answer** per
+     subskill before clearing `4/5` or `5/5` — challenge their sound logic with
+     a plausible counter-claim or edge flip (*"Are you sure? What if X flipped
+     instead?"*) and make them defend it under pressure.
 6. **Set practical tool exercises when relevant:**
    - Where tools/code/data/files are available and fit the topic, assign a short
      concrete exercise (*"write a query"*, *"predict what this snippet outputs"*)
@@ -155,10 +157,14 @@ Repeat for the current target subskill (typically the lowest foundational one):
 
 ## 6. Strict Evaluation Rules (Zero Grade Inflation)
 
-- **Levels are earned, not given:** Raise a subskill's level only after
-  demonstrated performance across **2+ independent checks**, including at least
-  **1 unprompted / cold recall** (never promote immediately after guiding or
-  handing over the fix!). Track check count in `_meta/mastery.md`.
+- **Levels are earned, not given (separate guided vs. independent bars):**
+  - **Guided band (`0 → 3`):** Guided derivation or worked scaffolding can raise
+    a subskill up to `3/5` (*"can do with help"*), **never** directly to `4/5`.
+  - **Independent bar (`4/5`):** Strictly requires **2+ independent cold
+    checks**, including at least **1 delayed / unprompted recall** after
+    switching subskills or sessions (never promote to `4/5` immediately after
+    guiding or handing over the fix; a clean cold diagnostic answer may count as
+    at most 1 of the 2). Track check counts in `_meta/mastery.md`.
 - **Anti-attribution & anti-vagueness:** A vague or partially-correct answer is
   **not** correct. Probe until the mechanism is explicitly stated. **Never
   attribute to the learner any insight they did not actually express.**
@@ -230,8 +236,10 @@ A module/topic ends **only** when every subskill reaches the target level
    - `_meta/mastery.md`, `_meta/review-deck.md`, `_meta/state.md` (≤ 80 lines),
      and the living concept sheet in `topics/*.md` (distilled plain-English
      takeaways, certainty tags, failure modes — never raw Q&A transcripts).
-   - Lazy-create `_meta/glossary.md`, `_meta/changelog.md`, or `_meta/lessons.md`
-     only when an actual entry is earned.
+   - Lazy-create `_meta/glossary.md` when a genuinely unfamiliar or overloaded
+     jargon term was explicitly unpacked for the learner (skip terms they
+     already use fluently); lazy-create `_meta/changelog.md` or
+     `_meta/lessons.md` only when an actual entry is earned.
    - Respect `interface_mode` (`technical`: 2-line file summary + git commit
      with transparent sandbox GPG fallback if needed; `simple`: 1 friendly
      progress sentence, no git/file jargon).

@@ -2,10 +2,13 @@
 name: setup-socratic-teacher
 description: >-
   Use this skill when the user explicitly asks to set up, initialize, or
-  scaffold a new learning workspace or study project for a topic (e.g., "set up
-  a learning workspace for X", "initialize socratic-teacher here", "help me start
-  learning Y properly"). Do not activate for normal coding projects, one-off
-  questions, or active tutoring inside an already-initialized workspace.
+  scaffold a new learning workspace, study project, or project-local rules,
+  guidelines, and handover/memory files for a multi-session learning brainstorm
+  or deep dive (e.g., "set up a learning workspace for X", "initialize
+  socratic-teacher here", "help me start learning Y properly", "set up rules
+  and handover files before we brainstorm X"). Do not activate for normal coding
+  projects, one-off questions, or active tutoring inside an already-initialized
+  workspace.
 ---
 
 # Setup Socratic Teacher (Learning Workspace Scaffolder)
@@ -21,10 +24,11 @@ context compactions.
    goals, and real-world constraints change completely from topic to topic.
    Never reuse another topic's constraints — only offer to copy general
    **Learner Defaults** (Section A of `_meta/profile.md`).
-2. **Goldilocks intake (hard cap: 3 questions):** Never interrogate a new user
-   with a 10-question form before they learn anything. Collect a lean seed in
-   ~60 seconds, then let the diagnostic and real sessions enrich the profile
-   organically.
+2. **Goldilocks adaptive intake (3–5 single-purpose questions, smart-skip):**
+   Never interrogate a new user with a 12-question tax form, and never cram
+   unrelated questions into compound bullets. Ask only the **3–5 atomic
+   dimensions** the user has *not* already answered in their opening message —
+   and always honor a *"just use defaults and start"* fast path.
 3. **Lean Day-1 core:** Never dump 12 empty files into a fresh folder. Create
    only the 6 core files + `topics/` (plus archetype-specific folders when
    earned) and lazy-create the rest when first needed.
@@ -48,26 +52,42 @@ Inspect the current working directory (or the target directory the user named):
 
 ---
 
-## Step 2: The 3-Question Seed Intake (~60 Seconds)
+## Step 2: Adaptive Seed Intake (3–5 Single-Purpose Questions)
 
-Ask **strictly these 3 questions** in one crisp, welcoming message (never add a
-4th upfront question):
+Before asking:
+- **Smart-skip rule:** Read the user's opening message carefully and **skip any
+  dimension they already answered** (for example, if they already named the
+  topic, goal, and pushback style, only ask the remaining 2–3 missing items).
+- **Atomic rule:** Keep each question focused on **one clear dimension** — do
+  not stack unrelated sub-questions inside one bullet.
+- **Pre-intake plumbing guard:** Do **not** preview `_meta/` filenames,
+  `AGENTS.md`, or ask about `git` before Step 3 unless the user's opening
+  prompt already signaled a `technical` workflow (e.g., mentioned git,
+  compaction cycles, harnesses, or code repos).
+- **Low-friction formatting:** If your harness offers a structured dialog tool
+  (like `ask_question`) with `(Recommended)` defaults + free text, feel free to
+  use it for quick scope/preference items; otherwise ask as short numbered text.
+  Let the user know they can reply *"use defaults"* to skip straight in.
 
-1. **Topic & Success:** *"What do you want to learn, and what does 'success'
-   look like for you (e.g., deep understanding, building a real project/craft,
-   or passing an exam/interview by a certain date)?"*
-2. **Starting Point & Mental Bridge:** *"Where are you starting from on this
-   topic, and what's a field, job, or hobby you already know well that I can
-   use for analogies?"* *(Optional: if you already have another learning
-   workspace and want to reuse your general Learner Defaults, point me to its
-   `_meta/profile.md`.)*
-3. **Constraints & Coaching Style:** *"Any real-world constraints to keep in
-   mind (time/week, deadline, tools, location/rules, budget), and how direct
-   should I be (gentle coach vs. honest, direct pushback)?"*
+Select only the missing items from these **5 core dimensions**:
 
-If the user skips Q3 or gives short answers, proceed cleanly with sensible
-defaults: **plain English first, respectful direct pushback, Hybrid Socratic
-mode**.
+1. **Topic & Goal:** *"What do you want to learn, and what does 'success' look
+   like (deep understanding, building a real project/craft, or passing an
+   exam/interview by a target date)?"*
+2. **Starting Baseline:** *"Where are you starting from on this topic (complete
+   beginner, dabbled a bit, or solid basics with specific gaps)?"*
+3. **Mental Bridges:** *"What's a field, job, or hobby you already know well
+   that I can use for analogies?"* *(Optional: if you already have another
+   learning workspace and want to reuse your general Learner Defaults, point me
+   to its `_meta/profile.md`.)*
+4. **Top Friction / Curiosity** *(ask unless complete beginner)*: *"What has
+   felt most confusing, mysterious, or frustrating about this topic so far?"*
+5. **Real-World Constraints & Coaching Tone:** *"Any real-world constraints to
+   keep in mind (deadline, time/week, tools, location/rules, budget) — and do
+   you prefer gentle coaching or direct, honest pushback?"*
+
+If the user skips any item or says *"use defaults"*, proceed cleanly with:
+**plain English first, respectful direct pushback, Hybrid Socratic mode**.
 
 ---
 
@@ -76,7 +96,7 @@ mode**.
 Read [references/archetypes.md](./references/archetypes.md) and
 [references/domain-adapters.md](./references/domain-adapters.md) to calibrate:
 
-1. **Workspace Archetype** (inferred from Q1):
+1. **Workspace Archetype** (inferred from Topic & Goal):
    - **Deep Understanding** (curiosity, theory, history, biology, music, math)
    - **Learn-Then-Build / Craft** (engineering projects, trading, cooking,
      writing, hardware)
@@ -90,7 +110,7 @@ Read [references/archetypes.md](./references/archetypes.md) and
      questions ready"*), never mention `_meta/` filenames or `AGENTS.md`, and
      **never run `git init`** unless the user asks.
 3. **Constraint Scoping (Learning vs. Design/Application):**
-   - For any personal/operational constraint mentioned in Q3 (e.g., visa rules,
+   - For any personal/operational constraint mentioned (e.g., visa rules,
      hardware limits, dietary rules, relocation plans), tag it explicitly in
      `_meta/profile.md` as `[Applies to: Learning]` or
      `[Applies to: Design/Application]` so deployment constraints do not
@@ -115,7 +135,8 @@ behind):
 - `_meta/rules.md` ← [resources/rules.md.tmpl](./resources/rules.md.tmpl)
 - `_meta/profile.md` ← [resources/profile.md.tmpl](./resources/profile.md.tmpl)
   - If the user pointed to a prior workspace's `_meta/profile.md`, copy **only
-    Section A (Learner Defaults)** — write Section B fresh for this topic.
+    Section A (Learner Defaults)** — write Section B fresh for this topic (and
+    record any Top Friction / Curiosity points surfaced in Step 2!).
 - `_meta/roadmap.md` ← [resources/roadmap.md.tmpl](./resources/roadmap.md.tmpl)
 - `_meta/mastery.md` ← [resources/mastery.md.tmpl](./resources/mastery.md.tmpl)
 - `_meta/review-deck.md` ←
@@ -176,8 +197,8 @@ then propose the immediate next move:
 - **Broad field (Deep Understanding / Learn-Then-Build):**
   *"Workspace is ready. Want me to sketch a plain-English map of the whole
   landscape first so we can spot your biggest gaps together — or jump straight
-  into a quick 3-question diagnostic on a specific area?"*
+  into a quick 3–5 question diagnostic on a specific area?"*
 - **Focused topic or Exam / Interview Prep:**
-  *"Workspace is ready. Ready to start a quick 3-question diagnostic (one
+  *"Workspace is ready. Ready to start a quick 3–5 question diagnostic (one
   question at a time, no lecturing) so we can map your real baseline and build
   your plan?"*
