@@ -48,10 +48,10 @@ extended with everything needed for **multi-month retention and continuity**:
 
 ### Option 1: Easiest Way for Friends & Family *(Zero Terminal Commands!)*
 
-1. Download a desktop AI agent app that supports `SKILL.md` workspaces — such
-   as **Antigravity**, **Claude Code**, **OpenAI Codex**, or **Cursor** — and
-   open a fresh empty folder for the topic you want to learn (e.g.,
-   `learn-music-theory`).
+1. Download an agentic desktop AI app that supports `SKILL.md` workspaces —
+   such as **Google Antigravity**, **Claude Desktop / Claude Code**, **OpenAI
+   Codex**, or **Grok Build** — and open a fresh empty folder for the topic you
+   want to learn (e.g., `learn-music-theory`).
 2. Paste this **one sentence** into the chat:
 
 > *"Fetch the exact files from `https://github.com/omicsnut/socratic-teacher` (use `git clone` if git is installed, or download and extract `https://github.com/omicsnut/socratic-teacher/archive/refs/heads/main.zip` if git is not installed — do NOT rely on web search summaries), link its `skills/` directory into this folder (e.g., via `.agents/skills.json`), and run `setup-socratic-teacher` to set up my learning workspace."*
@@ -83,7 +83,7 @@ Open `~/workspace/learn-my-topic` in Antigravity and say:
   ```bash
   ln -s ~/workspace/socratic-teacher ~/.gemini/config/plugins/socratic-teacher
   ```
-- **Claude Code / OpenAI Codex CLI / Cursor:**
+- **Claude Code / OpenAI Codex CLI / Grok Build:**
   ```bash
   ln -s ~/workspace/socratic-teacher/skills/setup-socratic-teacher ~/.claude/skills/setup-socratic-teacher
   ln -s ~/workspace/socratic-teacher/skills/socratic-teacher ~/.claude/skills/socratic-teacher
