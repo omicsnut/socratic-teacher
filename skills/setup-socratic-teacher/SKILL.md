@@ -106,9 +106,9 @@ Read [references/archetypes.md](./references/archetypes.md) and
    - Use **`technical`** if `.git` exists, the user explicitly wants git/code
      workflows, or the user is an engineer working in a dev workspace.
    - Use **`simple`** otherwise (non-technical learners, general study folders):
-     speak strictly in plain human terms (*"saved your progress"*, *"2 review
-     questions ready"*), never mention `_meta/` filenames or `AGENTS.md`, and
-     **never run `git init`** unless the user asks.
+     speak strictly in plain human terms (*"saved a backup of your progress"*,
+     *"2 review questions ready"*), and never mention `_meta/` filenames,
+     `AGENTS.md`, commits, branches, or git jargon in chat.
 3. **Constraint Scoping (Learning vs. Design/Application):**
    - For any personal/operational constraint mentioned (e.g., visa rules,
      hardware limits, dietary rules, relocation plans), tag it explicitly in
@@ -176,15 +176,34 @@ entry is needed.
   create a 1-line `CLAUDE.md` containing:
   `Read and follow AGENTS.md for all workspace rules and session startup steps.`
 
-### Git Checkpoint (`technical` Mode Only)
-- If `.git` already exists — or the user explicitly asked to initialize git —
-  stage and commit the initial workspace (`Initialize learning workspace for <topic>`).
-- **Sandbox GPG fallback:** If `git commit` fails because GPG signing is
-  blocked in a sandbox (`gpg failed to sign` / `No secret key`), set
-  `git config --local commit.gpgsign false` for this local repo only, retry the
-  commit, and explicitly notify the user in 1 line so they can change it back
-  if desired.
-- In `simple` mode with no existing `.git`, skip git completely.
+### Guarded Git Backup Snapshots (Both Modes, With 3 Safety Checks)
+Because living notes are rewritten in place, git provides a quiet undo safety
+net — even in `simple` mode — **only when all 3 safety checks pass**:
+
+1. **Dedicated-folder check:** Never run `git init` directly inside `$HOME`,
+   `Desktop`, `Documents`, or `Downloads` — only inside a dedicated topic
+   subfolder (or if `.git` already exists inside this exact folder).
+2. **Real-git check (avoid macOS Xcode popup):** On macOS, `/usr/bin/git` may
+   be an uninstalled stub that triggers a popup dialog. Verify real git is
+   installed before calling it (e.g., on macOS check
+   `xcode-select -p >/dev/null 2>&1` or a non-`/usr/bin/git` binary via
+   `command -v git`, then `git --version`). If real git is unavailable, skip
+   git cleanly with zero errors.
+3. **Local identity & sandbox GPG fallback:**
+   - If `git config user.name` or `git config user.email` is unset, set
+     **repo-local** defaults only (`git config --local user.name "Learner"` and
+     `git config --local user.email "learner@local"`) — never touch global git
+     config.
+   - If `git commit` fails in a sandbox due to GPG signing (`gpg failed to
+     sign` / `No secret key`), set `git config --local commit.gpgsign false` on
+     this local repo only and retry.
+
+When all 3 checks pass, initialize (`git init -b main` if needed) and commit
+(`Initialize learning workspace for <topic>`):
+- In **`technical` mode:** mention the commit (and any local GPG fallback) in
+  1 crisp line.
+- In **`simple` mode:** keep git completely invisible — just say *"Saved a
+  backup of your progress."*
 
 ---
 

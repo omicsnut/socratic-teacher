@@ -240,9 +240,14 @@ A module/topic ends **only** when every subskill reaches the target level
      jargon term was explicitly unpacked for the learner (skip terms they
      already use fluently); lazy-create `_meta/changelog.md` or
      `_meta/lessons.md` only when an actual entry is earned.
-   - Respect `interface_mode` (`technical`: 2-line file summary + git commit
-     with transparent sandbox GPG fallback if needed; `simple`: 1 friendly
-     progress sentence, no git/file jargon).
+   - Respect `interface_mode`:
+     - **`technical`:** Give a 2-line file summary and commit to git (with
+       local identity / GPG fallback if needed, disclosed in 1 line).
+     - **`simple`:** If this workspace has a `.git` folder and real git is
+       available (never triggering a macOS Xcode popup; using repo-local
+       identity/GPG fallback if unset), silently commit a backup snapshot and
+       confirm in 1 friendly sentence (*"Saved a backup of your progress"*) —
+       zero git or filename jargon in chat.
 3. **Loop A — Evidence-Backed Profile Evolution (`_meta/profile.md` Section C):**
    - Strictly behavioral observations only (analogies that clicked, recurring
      snag classes, sprint length, formatting prefs), capped at **8–10 bullets**.

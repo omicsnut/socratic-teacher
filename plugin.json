@@ -3,6 +3,12 @@
   "displayName": "Socratic Teacher — Learning Workspace & Spaced-Repetition Tutor",
   "description": "Set up a persistent, self-improving learning workspace for any field and master topics via strict Hybrid Socratic tutoring and mutated Leitner spaced repetition.",
   "version": "0.1.0",
+  "author": {
+    "name": "Rajeeva Lochan Musunuri",
+    "url": "https://github.com/omicsnut"
+  },
+  "homepage": "https://omicsnut.github.io/socratic-teacher/",
+  "repository": "https://github.com/omicsnut/socratic-teacher",
   "suggestedPrompts": [
     "Set up a new learning workspace for me",
     "Teach me a topic from first principles in Socratic mode",

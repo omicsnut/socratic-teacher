@@ -62,9 +62,9 @@ Flag drift proactively and check whether to dig deeper or return.
   - Whenever the learner asks (`"checkpoint"`, `"save state"`, `"wrap up"`).
   - Before starting a fresh chat or running `/compact`.
 - **Rewrite over append:** Distill living docs (`topics/*.md`, `_meta/state.md`) so they always reflect our sharpest current understanding. Never dump raw Q&A transcripts into notes.
-- **Transparency:**
+- **Transparency & silent backups:**
   - In `technical` mode: summarize file changes in 2 crisp lines and commit to git (if inside a git repo).
-  - In `simple` mode: confirm in 1 friendly sentence (*"Saved your progress and added 2 review cards for next time"*).
+  - In `simple` mode: if `.git` is present and real git is available (never triggering a macOS Xcode popup), silently commit a backup snapshot and confirm in 1 friendly sentence (*"Saved a backup of your progress and added 2 review questions for next time"* — zero git/file jargon).
 - **No silent decisions:** Ideas enter `_meta/decisions.md` only after explicit agreement.
 - **Self-improvement loops:**
   - Log explicit coaching friction or tutor slips in `_meta/lessons.md` (lazy-created, capped at ~10 active bullets).

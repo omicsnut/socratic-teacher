@@ -1,5 +1,7 @@
 # Socratic Teacher
 
+> **Sharing with friends or family?** Send them the friendly 1-page guide with a 1-click **Copy Install Prompt** button: **[omicsnut.github.io/socratic-teacher](https://omicsnut.github.io/socratic-teacher/)**
+
 A reusable, self-improving **learning workspace & Hybrid Socratic Tutor** plugin
 for mastering any subject deeply — whether you're an engineer studying
 distributed systems or algorithmic trading, a student preparing for exams, or a
@@ -34,10 +36,11 @@ extended with everything needed for **multi-month retention and continuity**:
   recur; `_meta/lessons.md` tunes tutor behavior immediately on friction;
   module-boundary 15-second micro-retros keep the process sharp without survey
   fatigue.
-- **Zero Context Pollution in Unrelated Coding Projects:** Ships **2 skills and
-  0 global rules**. Wire it *only* into your learning folders via
-  `.agents/skills.json` (literally 0 tokens elsewhere) or install it as a
-  toggleable Antigravity plugin.
+- **Safe Silent Backups & Zero Pollution:** Ships **2 skills and 0 global
+  rules**. Wire it *only* into your learning folders via `.agents/skills.json`
+  (literally 0 tokens in unrelated coding repos). Even in `simple` mode, if
+  real `git` is installed in a dedicated topic folder, it quietly keeps undo
+  backup snapshots with zero git jargon or macOS Xcode popups.
 
 ---
 
@@ -49,10 +52,9 @@ extended with everything needed for **multi-month retention and continuity**:
    as **Antigravity**, **Claude Code**, **OpenAI Codex**, or **Cursor** — and
    open a fresh empty folder for the topic you want to learn (e.g.,
    `learn-music-theory`).
-2. Paste this **one sentence** into the chat *(replace `<GITHUB_USER>` with the
-   repo owner)*:
+2. Paste this **one sentence** into the chat:
 
-> *"Fetch the exact files from `https://github.com/<GITHUB_USER>/socratic-teacher` (`git clone` if git is installed, or download and extract `https://github.com/<GITHUB_USER>/socratic-teacher/archive/refs/heads/main.zip` if git is not installed — do NOT rely on web search summaries), link its `skills/` directory into this folder (e.g., via `.agents/skills.json`), and run `setup-socratic-teacher` to set up my learning workspace."*
+> *"Fetch the exact files from `https://github.com/omicsnut/socratic-teacher` (use `git clone` if git is installed, or download and extract `https://github.com/omicsnut/socratic-teacher/archive/refs/heads/main.zip` if git is not installed — do NOT rely on web search summaries), link its `skills/` directory into this folder (e.g., via `.agents/skills.json`), and run `setup-socratic-teacher` to set up my learning workspace."*
 
 The agent handles downloading and wiring the skills behind the scenes, keeps
 non-technical workspaces free of git/file jargon (`simple` mode), and jumps
@@ -65,7 +67,7 @@ unrelated coding projects load **0 extra tokens**), then link any brand-new
 learning folder in one command:
 
 ```bash
-git clone https://github.com/<GITHUB_USER>/socratic-teacher.git ~/workspace/socratic-teacher
+git clone https://github.com/omicsnut/socratic-teacher.git ~/workspace/socratic-teacher
 ~/workspace/socratic-teacher/portable/init-workspace.sh ~/workspace/learn-my-topic
 ```
 
@@ -79,12 +81,12 @@ Open `~/workspace/learn-my-topic` in Antigravity and say:
 - **Antigravity Plugin** *(loads ~100 tokens of progressive-disclosure
   descriptions, 0 global rules, toggleable live in Customizations)*:
   ```bash
-  ln -s /path/to/socratic-teacher ~/.gemini/config/plugins/socratic-teacher
+  ln -s ~/workspace/socratic-teacher ~/.gemini/config/plugins/socratic-teacher
   ```
-- **Claude Code / OpenAI Codex CLI:**
+- **Claude Code / OpenAI Codex CLI / Cursor:**
   ```bash
-  ln -s /path/to/socratic-teacher/skills/setup-socratic-teacher ~/.claude/skills/setup-socratic-teacher
-  ln -s /path/to/socratic-teacher/skills/socratic-teacher ~/.claude/skills/socratic-teacher
+  ln -s ~/workspace/socratic-teacher/skills/setup-socratic-teacher ~/.claude/skills/setup-socratic-teacher
+  ln -s ~/workspace/socratic-teacher/skills/socratic-teacher ~/.claude/skills/socratic-teacher
   ```
 
 ---
@@ -95,6 +97,8 @@ Open `~/workspace/learn-my-topic` in Antigravity and say:
 socratic-teacher/
 ├── plugin.json                              # Native Antigravity plugin manifest (0 global rules)
 ├── LICENSE.md                               # MIT (preserving Jane Street attribution)
+├── docs/
+│   └── index.html                           # GitHub Pages 1-click install guide for friends & family
 ├── skills/
 │   ├── setup-socratic-teacher/              # Adaptive intake + archetype inference + scaffolder
 │   │   ├── SKILL.md
