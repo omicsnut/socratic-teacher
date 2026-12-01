@@ -141,29 +141,82 @@
       font-size: 0.98rem;
     }
 
+    .app-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .app-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .app-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .app-pill .pill-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
     .prompt-wrap {
-      margin-top: 14px;
+      margin-top: 16px;
       background: var(--code-bg);
       color: var(--code-text);
-      border-radius: 10px;
-      padding: 18px 20px 16px;
+      border-radius: 12px;
       border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .prompt-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .prompt-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .prompt-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      line-height: 1.7;
       white-space: pre-wrap;
       overflow-wrap: break-word;
-      margin: 0 0 16px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+      margin: 0;
+      padding: 20px 22px;
     }
 
     button.copy-btn {
@@ -172,9 +225,9 @@
       background: var(--accent);
       color: #ffffff;
       font-weight: 600;
-      font-size: 0.96rem;
-      padding: 11px 20px;
-      border-radius: 8px;
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 7px;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.08s ease;
     }
@@ -188,7 +241,7 @@
     }
 
     .copy-status {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--success);
       opacity: 0;
@@ -336,8 +389,14 @@
         <div class="step">
           <div class="step-num">1</div>
           <div>
-            <h3>Download a desktop AI app</h3>
-            <p>Install any agent app that works with folders on your computer — like <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, or <strong>Cursor</strong>.</p>
+            <h3>Install one desktop AI app that can save files locally</h3>
+            <p>Unlike normal browser chat, Socratic Teacher saves your notes, mastery tracker, and review deck in a folder on your computer so it remembers everything across weeks. Pick <strong>one</strong> app below (no coding experience needed):</p>
+            <div class="app-pills">
+              <a class="app-pill" href="https://antigravity.google" target="_blank" rel="noopener">Google Antigravity <span class="pill-tag">Recommended ↗</span></a>
+              <a class="app-pill" href="https://claude.ai/download" target="_blank" rel="noopener">Claude Desktop ↗</a>
+              <a class="app-pill" href="https://openai.com/codex/" target="_blank" rel="noopener">OpenAI Codex ↗</a>
+              <a class="app-pill" href="https://cursor.com" target="_blank" rel="noopener">Cursor ↗</a>
+            </div>
           </div>
         </div>
 
@@ -356,11 +415,14 @@
             <p>No terminal commands needed. Your AI app will download the exact files, set up your folder, and ask 3–5 quick questions to tailor everything to you.</p>
 
             <div class="prompt-wrap">
-              <p class="prompt-text" id="install-prompt">Fetch the exact files from https://github.com/omicsnut/socratic-teacher (use git clone if git is installed, or download and extract https://github.com/omicsnut/socratic-teacher/archive/refs/heads/main.zip if git is not installed — do NOT rely on web search summaries), link its skills/ directory into this folder (e.g., via .agents/skills.json), and run setup-socratic-teacher to set up my learning workspace.</p>
-              <div class="btn-row">
-                <button class="copy-btn" id="copy-btn" type="button">Copy Install Prompt</button>
-                <span class="copy-status" id="copy-status" role="status" aria-live="polite">Copied to clipboard!</span>
+              <div class="prompt-header">
+                <span class="prompt-label">Install Prompt</span>
+                <div class="prompt-actions">
+                  <span class="copy-status" id="copy-status" role="status" aria-live="polite">Copied!</span>
+                  <button class="copy-btn" id="copy-btn" type="button">Copy Install Prompt</button>
+                </div>
               </div>
+              <p class="prompt-text" id="install-prompt">Fetch the exact files from https://github.com/omicsnut/socratic-teacher (use git clone if git is installed, or download and extract https://github.com/omicsnut/socratic-teacher/archive/refs/heads/main.zip if git is not installed — do NOT rely on web search summaries), link its skills/ directory into this folder (e.g., via .agents/skills.json), and run setup-socratic-teacher to set up my learning workspace.</p>
             </div>
           </div>
         </div>
